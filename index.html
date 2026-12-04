@@ -468,6 +468,19 @@
       margin-bottom: 6px;
     }
   </style>
+<!-- Meta Pixel Code for Facebook & Instagram Ads -->
+<script>
+  !function(f,b,e,v,n,t,s)
+  {if(f.fbq)return;n=f.fbq=function(){n.callMethod?
+  n.callMethod.apply(n,arguments):n.queue.push(arguments)};
+  if(!f._fbq)f._fbq=n;n.push=n;n.loaded=!0;n.version='2.0';
+  n.queue=[];t=b.createElement(e);t.async=!0;
+  t.src=v;s=b.getElementsByTagName(e)[0];
+  s.parentNode.insertBefore(t,s)}(window, document,'script',
+  'https://connect.facebook.net/en_US/fbevents.js');
+  fbq('init', 'YOUR_META_PIXEL_ID');
+  fbq('track', 'PageView');
+</script>
 </head>
 <body>
 
@@ -543,6 +556,12 @@
 
         <span class="tag tag-before">Pre-Treatment</span>
         <span class="tag tag-after">Post-Treatment</span>
+        <button type="button" class="ba-slide-arrow ba-slide-prev" id="prevSlideBtn" title="Previous Image">◀</button>
+        <button type="button" class="ba-slide-arrow ba-slide-next" id="nextSlideBtn" title="Next Image">▶</button>
+        <div class="ba-slide-footer">
+          <span id="slideViewLabel">1 / 4 • Frontal View</span>
+          <span id="slideMiniDots" style="display:inline-flex;gap:6px;"></span>
+        </div>
       </div>
 
       <!-- Case Information -->
@@ -621,7 +640,57 @@
   </section>
 
   <!-- Footer -->
-  <footer>
+  <!-- Patient Enquiry & Lead Capture Section -->
+<section id="enquiry" style="max-width: 780px; margin: 3rem auto; padding: 2rem; background: #ffffff; border-radius: 16px; border: 1px solid #e2e8f0; box-shadow: 0 8px 24px rgba(15,23,42,0.06);">
+  <div style="text-align: center; margin-bottom: 1.5rem;">
+    <span style="background: #e0f2fe; color: #0369a1; padding: 0.35rem 0.9rem; border-radius: 999px; font-size: 0.8rem; font-weight: 700;">BOOK YOUR VISIT</span>
+    <h2 style="font-size: 1.75rem; font-weight: 800; color: #0f172a; margin-top: 0.6rem;">Request a Consultation or Callback</h2>
+    <p style="color: #475569; font-size: 0.95rem;">Share your contact and social details below. Our clinic team in Lakshettipet will reach out shortly.</p>
+  </div>
+  <form id="patientEnquiryForm" style="display: grid; gap: 1rem;">
+    <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); gap: 1rem;">
+      <div>
+        <label style="display:block; font-size:0.85rem; font-weight:600; margin-bottom:0.3rem;">Patient Full Name *</label>
+        <input type="text" id="leadName" required placeholder="e.g. Ramesh Kumar" style="width:100%; padding:0.7rem; border:1px solid #cbd5e1; border-radius:8px; font-size:0.95rem;">
+      </div>
+      <div>
+        <label style="display:block; font-size:0.85rem; font-weight:600; margin-bottom:0.3rem;">Phone Number *</label>
+        <input type="tel" id="leadPhone" required placeholder="e.g. 9876543210" style="width:100%; padding:0.7rem; border:1px solid #cbd5e1; border-radius:8px; font-size:0.95rem;">
+      </div>
+    </div>
+    <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); gap: 1rem;">
+      <div>
+        <label style="display:block; font-size:0.85rem; font-weight:600; margin-bottom:0.3rem;">WhatsApp Number *</label>
+        <input type="tel" id="leadWhatsapp" required placeholder="e.g. 9876543210" style="width:100%; padding:0.7rem; border:1px solid #cbd5e1; border-radius:8px; font-size:0.95rem;">
+      </div>
+      <div>
+        <label style="display:block; font-size:0.85rem; font-weight:600; margin-bottom:0.3rem;">Treatment Needed</label>
+        <select id="leadTreatment" style="width:100%; padding:0.7rem; border:1px solid #cbd5e1; border-radius:8px; font-size:0.95rem; background:#fff;">
+          <option value="Dental Implants">Dental Implants</option>
+          <option value="Single-Sitting Root Canal (RCT)">Single-Sitting Root Canal (RCT)</option>
+          <option value="Zirconia Crown / Bridge">Zirconia Crown / Bridge</option>
+          <option value="Smile Design / Braces">Smile Design / Braces</option>
+          <option value="General Checkup / Toothache">General Checkup / Toothache</option>
+        </select>
+      </div>
+    </div>
+    <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); gap: 1rem;">
+      <div>
+        <label style="display:block; font-size:0.85rem; font-weight:600; margin-bottom:0.3rem;">Instagram ID (Optional)</label>
+        <input type="text" id="leadInstagram" placeholder="@yourusername" style="width:100%; padding:0.7rem; border:1px solid #cbd5e1; border-radius:8px; font-size:0.95rem;">
+      </div>
+      <div>
+        <label style="display:block; font-size:0.85rem; font-weight:600; margin-bottom:0.3rem;">Facebook ID / Profile Link (Optional)</label>
+        <input type="text" id="leadFacebook" placeholder="facebook.com/yourname" style="width:100%; padding:0.7rem; border:1px solid #cbd5e1; border-radius:8px; font-size:0.95rem;">
+      </div>
+    </div>
+    <button type="submit" id="submitLeadBtn" style="margin-top:0.5rem; background:#0284c7; color:#fff; border:none; padding:0.85rem 1.5rem; border-radius:8px; font-size:1rem; font-weight:700; cursor:pointer;">
+      Submit & Send WhatsApp Confirmation
+    </button>
+    <p id="formStatusMsg" style="text-align:center; font-size:0.9rem; font-weight:600; color:#0d9488; display:none;"></p>
+  </form>
+</section>
+<footer>
     <p><strong>Bharat Dental and Implant Center</strong></p>
     <p>Beside Honda Showroom, Uthkoor Main Road, Lakshettipet, Mancherial Dist, Telangana</p>
     <p style="margin-top: 10px; font-size: 0.8rem; color: #64748b;">© 2026 Bharat Dental. All rights reserved.</p>
@@ -667,5 +736,151 @@
       event.target.classList.add('active');
     }
   </script>
+<script>
+  const GOOGLE_SCRIPT_URL = "https://script.google.com/macros/s/AKfycbxjVfvvN3j4MXYv3YbSBvz3-0AUkIfen6PZkvH_AnS65dmhdDipjkZSEyaumnSi3Q9P/exec";
+  const CLINIC_WHATSAPP = "919281410800";
+
+  document.getElementById("patientEnquiryForm").addEventListener("submit", async function(e) {
+    e.preventDefault();
+    const btn = document.getElementById("submitLeadBtn");
+    const statusMsg = document.getElementById("formStatusMsg");
+
+    const payload = {
+      name: document.getElementById("leadName").value.trim(),
+      phone: document.getElementById("leadPhone").value.trim(),
+      whatsapp: document.getElementById("leadWhatsapp").value.trim(),
+      instagram: document.getElementById("leadInstagram").value.trim(),
+      facebook: document.getElementById("leadFacebook").value.trim(),
+      treatment: document.getElementById("leadTreatment").value,
+      source: window.location.href
+    };
+
+    btn.disabled = true;
+    btn.innerText = "Saving Details...";
+
+    try {
+      if (GOOGLE_SCRIPT_URL !== "YOUR_GOOGLE_APPS_SCRIPT_WEB_APP_URL") {
+        await fetch(GOOGLE_SCRIPT_URL, {
+          method: "POST",
+          mode: "no-cors",
+          headers: { "Content-Type": "application/json" },
+          body: JSON.stringify(payload)
+        });
+      }
+      if (typeof fbq === "function") {
+        fbq("track", "Lead", { content_name: payload.treatment });
+      }
+      statusMsg.style.display = "block";
+      statusMsg.innerText = "Details saved! Redirecting to WhatsApp...";
+
+      const waText = encodeURIComponent(
+        "Hello Bharat Dental & Implant Center,\nName: " + payload.name +
+        "\nPhone: " + payload.phone + "\nWhatsApp: " + payload.whatsapp +
+        "\nTreatment: " + payload.treatment +
+        "\nInstagram: " + (payload.instagram || "N/A") +
+        "\nFacebook: " + (payload.facebook || "N/A")
+      );
+      window.open("https://wa.me/" + CLINIC_WHATSAPP + "?text=" + waText, "_blank");
+      document.getElementById("patientEnquiryForm").reset();
+    } catch (err) {
+      statusMsg.style.display = "block";
+      statusMsg.style.color = "#dc2626";
+      statusMsg.innerText = "Opening WhatsApp directly.";
+    } finally {
+      btn.disabled = false;
+      btn.innerText = "Submit & Send WhatsApp Confirmation";
+    }
+  });
+</script>
+<script id="fourSlideWipeController">
+(function() {
+  const treatmentSlideSets = [
+    [
+      { label: "Frontal View", before: "images/vimala/frontal-before.jpg", after: "images/vimala/frontal-after.jpg" },
+      { label: "Lateral View", before: "images/vimala/lateral-before.jpg", after: "images/vimala/lateral-after.jpg" },
+      { label: "Occlusal View", before: "images/vimala/occlusal-before.jpg", after: "images/vimala/occlusal-after.jpg" },
+      { label: "Close-Up Result", before: "images/vimala/4213438b-ff0f-42ec-9969-558a03a08ac1.jpg", after: "images/vimala/423444d0-5658-4eef-bfd9-af09d297b2e3.jpg" }
+    ],
+    [
+      { label: "Frontal View", before: "images/vimala/frontal-before.jpg", after: "images/vimala/frontal-after.jpg" },
+      { label: "Lateral View", before: "images/vimala/lateral-before.jpg", after: "images/vimala/lateral-after.jpg" },
+      { label: "Occlusal View", before: "images/vimala/occlusal-before.jpg", after: "images/vimala/occlusal-after.jpg" },
+      { label: "Crown Fit", before: "images/vimala/4fdaf1a7-2d82-42ed-bb40-21504dd22c5c.jpg", after: "images/vimala/5612f193-8b99-4def-bc15-27c7a2ba7a68.jpg" }
+    ],
+    [
+      { label: "Frontal View", before: "images/vimala/frontal-before.jpg", after: "images/vimala/frontal-after.jpg" },
+      { label: "Lateral View", before: "images/vimala/lateral-before.jpg", after: "images/vimala/lateral-after.jpg" },
+      { label: "Occlusal View", before: "images/vimala/occlusal-before.jpg", after: "images/vimala/occlusal-after.jpg" },
+      { label: "Final Smile", before: "images/vimala/8dccadca-9f53-4656-80d0-fd4b0c50f1a4.jpg", after: "images/vimala/ad372c90-e30a-41bc-89a3-37efdb4a2a9b.jpg" }
+    ],
+    [
+      { label: "Frontal View", before: "images/vimala/frontal-before.jpg", after: "images/vimala/frontal-after.jpg" },
+      { label: "Lateral View", before: "images/vimala/lateral-before.jpg", after: "images/vimala/lateral-after.jpg" },
+      { label: "Occlusal View", before: "images/vimala/occlusal-before.jpg", after: "images/vimala/occlusal-after.jpg" },
+      { label: "Prosthesis Finish", before: "images/vimala/dea78d85-b408-4d00-8fcc-43bd612c68d9.jpg", after: "images/vimala/f5ac86e2-45af-496f-b5d6-5af5fb354795.jpg" }
+    ]
+  ];
+
+  let currentTreatment = 0;
+  let currentSlide = 0;
+  const range = document.getElementById("sliderRange");
+  const overlay = document.getElementById("imgOverlay");
+  const beforeImg = document.getElementById("beforeImg");
+  const afterImg = document.getElementById("afterImg");
+  const bar = document.getElementById("sliderBar");
+  const labelEl = document.getElementById("slideViewLabel");
+  const dotsEl = document.getElementById("slideMiniDots");
+
+  function applyWipe(val) {
+    const pct = Math.max(0, Math.min(100, Number(val)));
+    if (overlay) {
+      overlay.style.width = "100%";
+      overlay.style.clipPath = "inset(0 " + (100 - pct) + "% 0 0)";
+    }
+    if (bar) bar.style.left = pct + "%";
+  }
+
+  function showSlide(idx) {
+    const set = treatmentSlideSets[currentTreatment] || treatmentSlideSets[0];
+    currentSlide = (idx + set.length) % set.length;
+    const item = set[currentSlide];
+    if (beforeImg) beforeImg.src = item.before;
+    if (afterImg) afterImg.src = item.after;
+    if (labelEl) labelEl.textContent = (currentSlide + 1) + " / " + set.length + " • " + item.label;
+    if (range) { range.value = 50; applyWipe(50); }
+    if (dotsEl) {
+      dotsEl.innerHTML = "";
+      set.forEach((_, i) => {
+        const d = document.createElement("button");
+        d.type = "button";
+        d.className = "ba-mini-dot" + (i === currentSlide ? " active" : "");
+        d.onclick = function(e) { e.stopPropagation(); showSlide(i); };
+        dotsEl.appendChild(d);
+      });
+    }
+  }
+
+  if (range) range.addEventListener("input", function() { applyWipe(this.value); });
+  document.getElementById("prevSlideBtn")?.addEventListener("click", function(e) { e.stopPropagation(); showSlide(currentSlide - 1); });
+  document.getElementById("nextSlideBtn")?.addEventListener("click", function(e) { e.stopPropagation(); showSlide(currentSlide + 1); });
+
+  document.querySelectorAll(".case-tab, .case-btn, .treatment-btn, [data-case]").forEach((btn, idx) => {
+    btn.addEventListener("click", () => {
+      currentTreatment = idx % treatmentSlideSets.length;
+      setTimeout(() => showSlide(0), 20);
+    });
+  });
+
+  let startX = 0;
+  const container = document.getElementById("sliderContainer");
+  container?.addEventListener("touchstart", e => { startX = e.changedTouches[0].screenX; }, { passive: true });
+  container?.addEventListener("touchend", e => {
+    const dx = e.changedTouches[0].screenX - startX;
+    if (Math.abs(dx) > 55) showSlide(dx < 0 ? currentSlide + 1 : currentSlide - 1);
+  }, { passive: true });
+
+  showSlide(0);
+})();
+</script>
 </body>
 </html>

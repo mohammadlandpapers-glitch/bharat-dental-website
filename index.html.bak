@@ -1,0 +1,671 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Bharat Dental and Implant Center | Dr. Nayeem | Lakshettipet</title>
+  <style>
+    :root {
+      --primary-teal: #0f766e;
+      --teal-dark: #115e59;
+      --teal-light: #ccfbf1;
+      --accent-emerald: #10b981;
+      --text-dark: #0f172a;
+      --text-muted: #64748b;
+      --bg-light: #f8fafc;
+      --card-bg: #ffffff;
+      --border-color: #e2e8f0;
+      --dark-card: #1e293b;
+    }
+
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+
+    body {
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Oxygen, Ubuntu, Cantarell, sans-serif;
+      color: var(--text-dark);
+      background-color: var(--bg-light);
+      line-height: 1.6;
+    }
+
+    /* Top Quick Bar */
+    .top-bar {
+      background-color: #0b1324;
+      color: #cbd5e1;
+      padding: 10px 24px;
+      font-size: 0.85rem;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 12px;
+    }
+
+    .top-bar-left span {
+      margin-right: 18px;
+    }
+
+    .top-bar-right a {
+      color: #5eead4;
+      text-decoration: none;
+      font-weight: 700;
+    }
+
+    /* Navigation */
+    .navbar {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding: 18px 40px;
+      background: var(--card-bg);
+      border-bottom: 1px solid var(--border-color);
+      position: sticky;
+      top: 0;
+      z-index: 100;
+    }
+
+    .brand-logo {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      text-decoration: none;
+      color: inherit;
+    }
+
+    .logo-badge {
+      background: var(--primary-teal);
+      color: #ffffff;
+      width: 44px;
+      height: 44px;
+      border-radius: 10px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 1.3rem;
+      font-weight: 700;
+    }
+
+    .brand-text h1 {
+      font-size: 1.25rem;
+      color: var(--primary-teal);
+      line-height: 1.2;
+    }
+
+    .brand-text span {
+      font-size: 0.75rem;
+      text-transform: uppercase;
+      letter-spacing: 1px;
+      color: var(--text-muted);
+      font-weight: 600;
+    }
+
+    .nav-actions {
+      display: flex;
+      gap: 14px;
+      align-items: center;
+    }
+
+    .btn-consultation {
+      background-color: var(--accent-emerald);
+      color: white;
+      padding: 10px 20px;
+      border-radius: 8px;
+      text-decoration: none;
+      font-weight: 600;
+      font-size: 0.95rem;
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      transition: background 0.2s ease;
+    }
+
+    .btn-consultation:hover {
+      background-color: #059669;
+    }
+
+    /* Hero Section */
+    .hero {
+      text-align: center;
+      padding: 70px 20px 50px;
+      max-width: 900px;
+      margin: 0 auto;
+    }
+
+    .badge-tagline {
+      display: inline-block;
+      background-color: var(--teal-light);
+      color: var(--teal-dark);
+      padding: 6px 16px;
+      border-radius: 20px;
+      font-size: 0.8rem;
+      font-weight: 700;
+      letter-spacing: 0.8px;
+      margin-bottom: 24px;
+      text-transform: uppercase;
+    }
+
+    .hero-quote {
+      font-size: 2.3rem;
+      font-weight: 800;
+      line-height: 1.25;
+      color: var(--text-dark);
+      margin-bottom: 20px;
+    }
+
+    .highlight-smile {
+      color: var(--accent-emerald);
+      text-decoration: underline;
+      text-decoration-color: #a7f3d0;
+      text-underline-offset: 6px;
+    }
+
+    .hero-description {
+      font-size: 1.1rem;
+      color: var(--text-muted);
+      max-width: 760px;
+      margin: 0 auto 30px auto;
+    }
+
+    /* Pre & Post Transformations Section */
+    .transformations-section {
+      background: #0b1324;
+      color: #ffffff;
+      padding: 70px 20px;
+      border-radius: 24px;
+      max-width: 1100px;
+      margin: 0 auto 70px auto;
+      text-align: center;
+    }
+
+    .section-heading h2 {
+      font-size: 2rem;
+      margin-bottom: 8px;
+    }
+
+    .section-heading p {
+      color: #94a3b8;
+      font-size: 0.95rem;
+    }
+
+    .case-switcher {
+      display: flex;
+      justify-content: center;
+      gap: 10px;
+      flex-wrap: wrap;
+      margin: 28px 0 32px 0;
+    }
+
+    .case-btn {
+      background: var(--dark-card);
+      color: #cbd5e1;
+      border: 1px solid #334155;
+      padding: 10px 20px;
+      border-radius: 30px;
+      cursor: pointer;
+      font-weight: 600;
+      font-size: 0.9rem;
+      transition: all 0.2s ease;
+    }
+
+    .case-btn:hover, .case-btn.active {
+      background: var(--primary-teal);
+      border-color: #14b8a6;
+      color: #ffffff;
+    }
+
+    .slider-wrapper {
+      max-width: 800px;
+      margin: 0 auto;
+    }
+
+    .comparison-container {
+      position: relative;
+      width: 100%;
+      aspect-ratio: 4 / 3;
+      max-height: 520px;
+      overflow: hidden;
+      border-radius: 16px;
+      box-shadow: 0 15px 35px rgba(0, 0, 0, 0.4);
+      background: #000000;
+    }
+
+    .comp-img {
+      position: absolute;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      display: block;
+      pointer-events: none;
+    }
+
+    .img-overlay {
+      position: absolute;
+      top: 0;
+      left: 0;
+      width: 50%;
+      height: 100%;
+      overflow: hidden;
+      z-index: 2;
+    }
+
+    .img-overlay .comp-img {
+      width: 800px;
+      max-width: none;
+    }
+
+    .slider-input {
+      position: absolute;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 100%;
+      opacity: 0;
+      cursor: ew-resize;
+      z-index: 10;
+    }
+
+    .slider-bar {
+      position: absolute;
+      top: 0;
+      bottom: 0;
+      left: 50%;
+      width: 3px;
+      background: #ffffff;
+      z-index: 4;
+      pointer-events: none;
+      transform: translateX(-50%);
+    }
+
+    .slider-handle-btn {
+      position: absolute;
+      top: 50%;
+      left: 50%;
+      transform: translate(-50%, -50%);
+      width: 40px;
+      height: 40px;
+      background: var(--primary-teal);
+      color: #ffffff;
+      border: 2px solid #ffffff;
+      border-radius: 50%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 1.1rem;
+      box-shadow: 0 0 12px rgba(0,0,0,0.4);
+    }
+
+    .tag {
+      position: absolute;
+      top: 16px;
+      padding: 6px 14px;
+      border-radius: 6px;
+      font-size: 0.75rem;
+      font-weight: 700;
+      letter-spacing: 0.5px;
+      text-transform: uppercase;
+      z-index: 5;
+    }
+
+    .tag-before {
+      left: 16px;
+      background: rgba(225, 29, 72, 0.9);
+      color: white;
+    }
+
+    .tag-after {
+      right: 16px;
+      background: rgba(16, 185, 129, 0.9);
+      color: white;
+    }
+
+    .case-details-card {
+      margin-top: 24px;
+      background: var(--dark-card);
+      padding: 22px 28px;
+      border-radius: 14px;
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+      gap: 20px;
+      text-align: left;
+      border: 1px solid #334155;
+    }
+
+    .detail-col h5 {
+      font-size: 0.75rem;
+      color: #2dd4bf;
+      letter-spacing: 0.6px;
+      margin-bottom: 6px;
+      text-transform: uppercase;
+    }
+
+    .detail-col p {
+      font-size: 0.92rem;
+      color: #e2e8f0;
+    }
+
+    /* Core Pillars */
+    .features-container {
+      max-width: 1100px;
+      margin: 0 auto 70px auto;
+      padding: 0 20px;
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+      gap: 24px;
+    }
+
+    .feature-card {
+      background: var(--card-bg);
+      border: 1px solid var(--border-color);
+      border-radius: 14px;
+      padding: 30px 24px;
+      box-shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.04);
+      transition: transform 0.2s ease;
+    }
+
+    .feature-card:hover {
+      transform: translateY(-4px);
+    }
+
+    .feature-card h3 {
+      color: var(--primary-teal);
+      margin-bottom: 12px;
+      font-size: 1.25rem;
+    }
+
+    .feature-card p {
+      color: var(--text-muted);
+      font-size: 0.95rem;
+      line-height: 1.6;
+    }
+
+    /* Patient Stories / Video Thumbnails */
+    .stories-container {
+      max-width: 1100px;
+      margin: 0 auto 80px auto;
+      padding: 0 20px;
+    }
+
+    .stories-heading {
+      text-align: center;
+      margin-bottom: 35px;
+    }
+
+    .stories-heading h2 {
+      font-size: 1.85rem;
+      color: var(--text-dark);
+      margin-bottom: 6px;
+    }
+
+    .stories-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+      gap: 24px;
+    }
+
+    .story-card {
+      background: var(--card-bg);
+      border: 1px solid var(--border-color);
+      border-radius: 14px;
+      overflow: hidden;
+      box-shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.04);
+    }
+
+    .story-video-box {
+      height: 190px;
+      background: #1e293b;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      color: #94a3b8;
+      position: relative;
+    }
+
+    .play-icon {
+      width: 52px;
+      height: 52px;
+      background: rgba(255, 255, 255, 0.15);
+      border-radius: 50%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 1.4rem;
+      color: #ffffff;
+      margin-bottom: 8px;
+    }
+
+    .story-info {
+      padding: 20px;
+    }
+
+    .story-info h4 {
+      color: var(--primary-teal);
+      font-size: 1.1rem;
+      margin-bottom: 6px;
+    }
+
+    .story-info p {
+      font-size: 0.9rem;
+      color: var(--text-muted);
+    }
+
+    /* Footer */
+    footer {
+      background-color: #0b1324;
+      color: #94a3b8;
+      text-align: center;
+      padding: 35px 20px;
+      font-size: 0.9rem;
+      border-top: 1px solid #1e293b;
+    }
+
+    footer p {
+      margin-bottom: 6px;
+    }
+  </style>
+</head>
+<body>
+
+  <!-- Top Bar -->
+  <div class="top-bar">
+    <div class="top-bar-left">
+      <span>📍 Beside Honda Showroom, Uthkoor Main Road, Lakshettipet, Telangana</span>
+      <span>⏰ Mon–Sat: 10:00 AM – 7:00 PM</span>
+    </div>
+    <div class="top-bar-right">
+      <a href="tel:+919281410800">📞 +91 9281410800</a>
+    </div>
+  </div>
+
+  <!-- Navigation -->
+  <header class="navbar">
+    <a href="#" class="brand-logo">
+      <div class="logo-badge">🦷</div>
+      <div class="brand-text">
+        <h1>Bharat Dental</h1>
+        <span>& Implant Center</span>
+      </div>
+    </a>
+    <div class="nav-actions">
+      <a href="https://wa.me/919281410800?text=Hello%20Dr.%20Nayeem,%20I%20would%20like%20to%20book%20a%20consultation." target="_blank" class="btn-consultation">
+        💬 WhatsApp Consultation
+      </a>
+    </div>
+  </header>
+
+  <!-- Hero Section -->
+  <section class="hero">
+    <span class="badge-tagline">Authentic Dental Care & Clinical Rehabilitation</span>
+    <h2 class="hero-quote">
+      “Our journey wasn’t easy in our pursuit of creating a <span class="highlight-smile">real smile</span> in our patients’ faces.”
+    </h2>
+    <p class="hero-description">
+      Beyond standard cosmetic fixes, our practice in Lakshettipet was built from the ground up to solve complex tooth loss, persistent pain, and dental trauma. We bring precision implantology and rotary micro-endodontics closer to you with genuine human compassion.
+    </p>
+  </section>
+
+  <!-- Pre & Post Visualizer -->
+  <section id="transformations" class="transformations-section">
+    <div class="section-heading">
+      <span class="badge-tagline">Clinical Outcomes</span>
+      <h2>Case Rehabilitation: Patient Vimala</h2>
+      <p>Select an anatomical angle below and drag the center divider to compare pre-op versus final post-op restoration.</p>
+    </div>
+
+    <!-- Case Angle Switcher -->
+    <div class="case-switcher">
+      <button class="case-btn active" onclick="switchAngle('frontal', 'Frontal Smile & Esthetic Alignment')">Frontal View</button>
+      <button class="case-btn" onclick="switchAngle('lateral', 'Lateral Occlusion & Canine Guidance')">Lateral View</button>
+      <button class="case-btn" onclick="switchAngle('occlusal', 'Arch Form & Ridge Restoration')">Occlusal View</button>
+    </div>
+
+    <!-- Slider Box -->
+    <div class="slider-wrapper">
+      <div class="comparison-container" id="sliderContainer">
+        <!-- After Image (Base) -->
+        <img id="afterImg" src="images/vimala/frontal-after.jpg" alt="Post-Treatment Result" class="comp-img">
+
+        <!-- Before Image (Overlay) -->
+        <div class="img-overlay" id="imgOverlay">
+          <img id="beforeImg" src="images/vimala/frontal-before.jpg" alt="Pre-Treatment Condition" class="comp-img">
+        </div>
+
+        <!-- Range Slider Handle -->
+        <input type="range" min="0" max="100" value="50" class="slider-input" id="sliderRange">
+        <div class="slider-bar" id="sliderBar">
+          <div class="slider-handle-btn">⇄</div>
+        </div>
+
+        <span class="tag tag-before">Pre-Treatment</span>
+        <span class="tag tag-after">Post-Treatment</span>
+      </div>
+
+      <!-- Case Information -->
+      <div class="case-details-card">
+        <div class="detail-col">
+          <h5>CURRENT ANGLE</h5>
+          <p id="viewText">Frontal Smile & Esthetic Alignment</p>
+        </div>
+        <div class="detail-col">
+          <h5>PROCEDURE PERFORMED</h5>
+          <p>Micro-Endodontic Therapy + Custom Fiber Post + Monolithic Zirconia Crown</p>
+        </div>
+        <div class="detail-col">
+          <h5>CLINICAL OUTCOME</h5>
+          <p>Complete anatomical morphology restoration, shade harmony, and healthy gingival contour.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Core Practice Pillars -->
+  <section class="features-container">
+    <div class="feature-card">
+      <h3>Precision Implantology</h3>
+      <p>Fixed, lifelike dental implants engineered for optimal bone integration, structural durability, and fully restored chewing function.</p>
+    </div>
+    <div class="feature-card">
+      <h3>Rotary Micro-Endodontics</h3>
+      <p>Painless root canal therapy utilizing modern rotary file systems to thoroughly debride and hermetically seal compromised teeth.</p>
+    </div>
+    <div class="feature-card">
+      <h3>Biomimetic Aesthetics</h3>
+      <p>Precision-milled zirconia crowns, custom build-ups, and natural aesthetic designs tailored to each individual facial profile.</p>
+    </div>
+  </section>
+
+  <!-- Patient Stories / Video Thumbnails -->
+  <section class="stories-container">
+    <div class="stories-heading">
+      <span class="badge-tagline">Real Voices</span>
+      <h2>Patient Recovery Stories</h2>
+      <p>Hear directly from patients who regained their confidence and oral health.</p>
+    </div>
+    <div class="stories-grid">
+      <div class="story-card">
+        <div class="story-video-box">
+          <div class="play-icon">▶</div>
+          <span>Case: Anterior Rehabilitation</span>
+        </div>
+        <div class="story-info">
+          <h4>Vimala's Smile Journey</h4>
+          <p>Overcoming trauma-induced tooth breakage and regaining a natural smile in just 3 visits.</p>
+        </div>
+      </div>
+      <div class="story-card">
+        <div class="story-video-box">
+          <div class="play-icon">▶</div>
+          <span>Case: Pain Relief</span>
+        </div>
+        <div class="story-info">
+          <h4>Same-Day Rotary Endodontics</h4>
+          <p>Relief from acute nocturnal pulpitis without pain, preserving the natural molar tooth.</p>
+        </div>
+      </div>
+      <div class="story-card">
+        <div class="story-video-box">
+          <div class="play-icon">▶</div>
+          <span>Case: Full Arch Rehab</span>
+        </div>
+        <div class="story-info">
+          <h4>Implant Fixed Denture</h4>
+          <p>Restoring total chewing confidence with custom fixed implant bridges.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Footer -->
+  <footer>
+    <p><strong>Bharat Dental and Implant Center</strong></p>
+    <p>Beside Honda Showroom, Uthkoor Main Road, Lakshettipet, Mancherial Dist, Telangana</p>
+    <p style="margin-top: 10px; font-size: 0.8rem; color: #64748b;">© 2026 Bharat Dental. All rights reserved.</p>
+  </footer>
+
+  <!-- Interactive Drag & Case Switcher Script -->
+  <script>
+    const slider = document.getElementById('sliderRange');
+    const overlay = document.getElementById('imgOverlay');
+    const bar = document.getElementById('sliderBar');
+    const container = document.getElementById('sliderContainer');
+    const overlayImg = overlay.querySelector('.comp-img');
+
+    // Keep overlay image width synchronized with container width
+    function syncOverlayWidth() {
+      overlayImg.style.width = container.offsetWidth + 'px';
+    }
+    window.addEventListener('resize', syncOverlayWidth);
+    window.addEventListener('load', syncOverlayWidth);
+
+    // Slider Drag Control
+    slider.addEventListener('input', (e) => {
+      const val = e.target.value;
+      overlay.style.width = val + '%';
+      bar.style.left = val + '%';
+    });
+
+    // Switch Angle between Frontal, Lateral, and Occlusal
+    function switchAngle(angle, label) {
+      document.getElementById('beforeImg').src = `images/vimala/${angle}-before.jpg`;
+      document.getElementById('afterImg').src = `images/vimala/${angle}-after.jpg`;
+      document.getElementById('viewText').innerText = label;
+
+      // Reset slider to center
+      slider.value = 50;
+      overlay.style.width = '50%';
+      bar.style.left = '50%';
+      syncOverlayWidth();
+
+      // Update active button state
+      const buttons = document.querySelectorAll('.case-btn');
+      buttons.forEach(btn => btn.classList.remove('active'));
+      event.target.classList.add('active');
+    }
+  </script>
+</body>
+</html>
